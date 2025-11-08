@@ -1,4 +1,6 @@
 import express from "express";
+import 'dotenv/config.js';
+import studentRoutes from "./routers/studentRoutes.js";
 
 //create express app
 const app = express();
@@ -7,15 +9,13 @@ const app = express();
 app.use(express.json());
 
 const port = 5000;
+app.use('/student',studentRoutes);
 
 try{
-    app.listen(port, ()=>{
-        console.log('Listening to port 5000...');
+    app.listen(process.env.PORT|| 3000, ()=>{
+        console.log(`Listening to port ${process.env.PORT || 3000}...`);
     });
 }catch(e){
     console.log(e);
 }
 
-app.get('/Hazel', async (request, response) =>{
-    response.status(200).json({message: "Hello Im Hazel!"});
-});
