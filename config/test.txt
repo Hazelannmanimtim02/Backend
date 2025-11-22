@@ -1,0 +1,9 @@
+C:\Users\shane\Backend\config
+
+
+
+{
+    "name": "hizil",
+    "email": "hizil@gogogo.com",
+    "password": "123AAA@123poop"
+}
